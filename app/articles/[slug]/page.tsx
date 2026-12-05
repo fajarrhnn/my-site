@@ -1,77 +1,42 @@
-import { ArticlesData, ProjectType } from "@/data/articles";
-import {
-  Card,
-  CardContent,
-  CardTitle,
-  CardDescription,
-  CardFooter,
-} from "@/components/ui/card";
 import type { Metadata } from "next";
-import { DateFormatter } from "@/helpers/formatter";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { articles } from "@/data/portfolio";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return articles.map((article) => ({ slug: article.slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-
-  try {
-    const article = await fetch(`/articles/${slug}`)
-      .then((res) => res.json());
-
-    console.log(article);
-
-    return {
-      title: article.title,
-      description: article.desc
-    };
-  } catch (error) {
-    console.error("Error fetching article metadata:", error);
-    return {
-      title: "Error",
-      description: "Failed to load article metadata",
-    };
-  }
+  const article = articles.find((item) => item.slug === slug);
+  if (!article) return { title: "Article not found" };
+  return { title: article.title, description: article.description };
 }
 
-export default async function ArticlesDetail({ params }: Props) {
+export default async function ArticleDetailPage({ params }: Props) {
   const { slug } = await params;
+  const article = articles.find((item) => item.slug === slug);
+  if (!article) notFound();
 
-  if (!slug) {
-    return <div>Error: No article slug provided</div>;
-  }
-
-  try {
-    const articles = await fetch(`/articles/${slug}`).then((res) =>
-      res.json()
-    );
-
-    console.log({new Array([articles])});  // Log to inspect the fetched data
-
-    // Assuming you have these fields in the fetched article:
-    // const { title, desc, date }: ProjectType = fetchApi;
-
-    return (
-      <section className="w-11/12 mx-auto container py-12">
-        <p>Article Details: {new Array([articles])}</p>
-        {/* Render the fetched article */}
-        {/* <Card className="overflow-hidden rounded-none">
-          <CardHeader>
-            <Image src={""} />
-          </CardHeader>
-          <CardContent>
-            <CardTitle>{title}</CardTitle>
-            <CardDescription className="mt-4">{desc}</CardDescription>
-          </CardContent>
-          <CardFooter>
-            <CardDescription>{DateFormatter(date)}</CardDescription>
-          </CardFooter>
-        </Card> */}
-      </section>
-    );
-  } catch (error: Error | any) {
-    console.error("Error fetching article:", error);
-    return <div>Error: Failed to load article. {error}</div>;
-  }
+  return (
+    <main id="main-content" className="inner-page">
+      <article className="container article-detail">
+        <Link className="back-link" href="/articles"><ArrowLeft size={15} /> All articles</Link>
+        <p className="eyebrow">{article.category.toUpperCase()} / FIELD NOTES</p>
+        <h1>{article.title}</h1>
+        <p className="article-detail-meta">{article.date} · {article.category}</p>
+        <p className="article-detail-intro">{article.description}</p>
+        <div className="article-placeholder">
+          <p className="eyebrow">ARTICLE CONTENT</p>
+          <h2>Content is being prepared.</h2>
+          <p>This entry is listed in the portfolio, but the full article body has not been added yet. Add the actual tutorial here before publishing it as a complete article.</p>
+        </div>
+        <Link className="text-link" href="/articles"><ArrowLeft size={15} /> Back to all articles</Link>
+      </article>
+    </main>
+  );
 }

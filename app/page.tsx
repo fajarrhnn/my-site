@@ -1,164 +1,318 @@
-import {
-  Card,
-  CardHeader,
-  CardContent,
-  CardDescription,
-  CardTitle,
-  CardFooter,
-} from "@/components/ui/card";
-import { ProjectsData } from "@/data/projects";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { Github, Linkedin } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArticlesData } from "@/data/articles";
-import { DateFormatter } from "@/helpers/formatter";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Braces,
+  Code2,
+  Cpu,
+  Github,
+  Linkedin,
+  Mail,
+  Network,
+  Terminal,
+} from "lucide-react";
+import {
+  articles,
+  education,
+  experience,
+  profile,
+  projects,
+  skills,
+} from "@/data/portfolio";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="w-full min-h-screen bg-background">
-      <main className="py-8 md:py-12">
-        <section className="w-11/12 mx-auto py-12 md:py-24 lg:py-32 flex flex-col items-center text-center">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">
-            Hi, I'm <span className="text-primary">Fajar Raihan</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-[700px]">
-            Software Developer specializing in building exceptional digital
-            experiences
-          </p>
-          <div className="flex gap-4">
-            {links.map(({ link, icon, title }) => (
-              <Button asChild variant="outline" size="icon" key={link}>
-                <Link href={link} target="_blank" rel="noopener noreferrer">
-                  <span className="text-center">{icon}</span>
-                  <span className="sr-only">{title}</span>
-                </Link>
-              </Button>
-            ))}
+    <main id="main-content">
+      <section className="hero-section">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">
+              <span className="status-dot" /> OPEN TO LEARNING & OPPORTUNITIES
+            </p>
+            <h1>
+              Curious by nature.
+              <br />
+              <span>Practical by design.</span>
+            </h1>
+            <p className="hero-intro">{profile.intro}</p>
+            <div className="hero-actions">
+              <Link className="button button-dark" href="/projects">
+                Explore my work <ArrowUpRight size={16} />
+              </Link>
+              <a
+                className="button button-light"
+                href={`mailto:${profile.email}`}
+              >
+                Get in touch <Mail size={16} />
+              </a>
+            </div>
+            <div className="social-row">
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                <Github size={17} /> GitHub
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                <Linkedin size={17} /> LinkedIn
+              </a>
+              <span className="social-divider" />
+              <span className="location-label">Based in Indonesia</span>
+            </div>
           </div>
-        </section>
+          <div
+            className="hero-art"
+            aria-label="Abstract technical illustration"
+          >
+            <div className="art-topline">
+              <span>FIELD NOTES / 001</span>
+              <span>EST. 2024</span>
+            </div>
+            <div className="art-orbit orbit-one" />
+            <div className="art-orbit orbit-two" />
+            <div className="art-core">
+              <Code2 size={48} strokeWidth={1.2} />
+            </div>
+            <div className="art-chip chip-one">
+              <Terminal size={15} /> BUILD
+            </div>
+            <div className="art-chip chip-two">
+              <Cpu size={15} /> SYSTEMS
+            </div>
+            <div className="art-chip chip-three">
+              <Network size={15} /> CONNECT
+            </div>
+            <div className="art-bottomline">
+              <span>SOFTWARE × HARDWARE</span>
+              <span>01 — 04</span>
+            </div>
+          </div>
+        </div>
+        <div className="container hero-scroll">
+          <span>SCROLL TO EXPLORE</span>
+          <ArrowDown size={15} />
+        </div>
+      </section>
 
-        <Separator />
-        <section id="about" className="py-12 md:py-24 w-11/12 mx-auto">
-          <h2 className="text-3xl font-bold tracking-tight mb-8">About Me</h2>
-          <div className="grid md:grid-cols-2 gap-8 items-center">
+      <section className="section section-about" id="about">
+        <div className="container section-grid">
+          <div className="section-heading">
+            <p className="eyebrow">01 / A LITTLE ABOUT ME</p>
+            <h2>
+              Technology makes more sense when you understand{" "}
+              <em>how things work.</em>
+            </h2>
+          </div>
+          <div className="about-copy">
+            <p className="lead-copy">
+              My path into software is hands-on. I started with computer
+              networking and hardware, then gained practical experience in
+              computer manufacturing across assembly, quality control, and
+              system injection.
+            </p>
+            <p>
+              That experience shaped how I approach problems: understand the
+              system, pay attention to details, and build solutions that are
+              useful in real situations. I’m now developing my software skills
+              through personal projects and formal study in Information Systems.
+            </p>
+            <div className="about-facts">
+              <div>
+                <strong>2024</strong>
+                <span>Started professional journey</span>
+              </div>
+              <div>
+                <strong>TKJ</strong>
+                <span>Technical foundation</span>
+              </div>
+              <div>
+                <strong>Curious</strong>
+                <span>Always learning</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-skills" id="skills">
+        <div className="container">
+          <div className="section-topline">
             <div>
-              <p className="text-lg text-muted-foreground mb-4">
-                I'm a passionate software developer with expertise in building
-                modern web applications. With over 5 years of experience in the
-                industry, I've worked on a variety of projects ranging from
-                small business websites to large-scale enterprise applications.
-              </p>
-              <p className="text-lg text-muted-foreground mb-4">
-                My journey in tech began when I was in college, where I
-                discovered my love for creating digital solutions that solve
-                real-world problems. Since then, I've been constantly learning
-                and improving my skills to stay at the forefront of technology.
-              </p>
-              <p className="text-lg text-muted-foreground">
-                When I'm not coding, you can find me hiking, reading, or
-                experimenting with new recipes in the kitchen.
-              </p>
+              <p className="eyebrow">02 / TOOLKIT</p>
+              <h2>
+                Things I work with<span className="blue-period">.</span>
+              </h2>
             </div>
-            <div className="relative h-[400px] rounded-lg overflow-hidden">
-              <Image
-                src="https://images.unsplash.com/photo-1642959894234-e0ef989c15a3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                alt="About me"
-                fill
-                className="object-cover"
-              />
-            </div>
+            <p className="section-aside">
+              A growing toolkit shaped by practical work, experimentation, and
+              continuous learning.
+            </p>
           </div>
-        </section>
-
-        <Separator />
-        <section className="py-12 md:py-24 w-11/12 mx-auto">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-3xl font-bold tracking-tight">Projects</h2>
-            <Button asChild>
-              <Link href="/projects" className="text-muted-foreground">
-                View All
-              </Link>
-            </Button>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {ProjectsData.map(({ title, desc, slug }) => (
-              <Card
-                key={title}
-                className="overflow-hidden rounded-none gap-0 py-0"
-              >
-                <CardHeader className="relative h-56">
-                  <Image
-                    src="https://images.unsplash.com/photo-1642959894234-e0ef989c15a3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                    alt={`Project ${title}`}
-                    fill
-                    className="object-cover"
-                  />
-                </CardHeader>
-                <CardContent className="p-6">
-                  <Link href={`/projects/${slug}`} passHref>
-                    <CardTitle className="mb-2">{title}</CardTitle>
-                  </Link>
-                  <CardDescription className="text-muted-foreground line-clamp-3">
-                    {desc}
-                  </CardDescription>
-                </CardContent>
-              </Card>
+          <div className="skills-grid">
+            {skills.map((group, index) => (
+              <article className="skill-card" key={group.group}>
+                <span className="skill-index">0{index + 1}</span>
+                <h3>{group.group}</h3>
+                <div className="tag-list">
+                  {group.items.map((item) => (
+                    <span className="tag" key={item}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <Separator />
-        <section className="py-12 w-11/12 mx-auto">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-3xl font-bold tracking-tight">Article</h2>
-            <Button asChild>
-              <Link href="/articles" className="text-muted-foreground">
-                View All
-              </Link>
-            </Button>
+      <section className="section section-projects" id="projects">
+        <div className="container">
+          <div className="section-topline">
+            <div>
+              <p className="eyebrow">03 / SELECTED WORK</p>
+              <h2>
+                Projects & experiments<span className="blue-period">.</span>
+              </h2>
+            </div>
+            <Link className="text-link" href="/projects">
+              All projects <ArrowUpRight size={16} />
+            </Link>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {ArticlesData.map(({ title, desc, slug, date }) => (
-              <Card
-                key={title}
-                className="overflow-hidden shadow-none rounded-none border"
+          <div className="project-grid">
+            {projects.slice(0, 3).map((project) => (
+              <Link
+                className="project-card project-card-link"
+                href={`/projects/${project.slug}`}
+                key={project.slug}
               >
-                <CardContent>
-                  <Link href={`/articles/${slug}`} passHref>
-                    <CardTitle className="text-lg">{title}</CardTitle>
-                  </Link>
-                  <CardDescription className="mt-2 text-sm text-justify text-muted-foreground line-clamp-4">
-                    {desc}
-                  </CardDescription>
-                </CardContent>
-                <CardFooter className="flex justify-between items-center">
-                  <CardDescription className="text-sm text-muted-foreground">
-                    Published on {DateFormatter(date)}
-                  </CardDescription>
-                  <Button asChild variant="outline" size="sm">
-                    <Link href={`/articles/${slug}`}>{"Read More >>"}</Link>
-                  </Button>
-                </CardFooter>
-              </Card>
+                <div
+                  className={`project-visual project-visual-${project.number}`}
+                >
+                  <span className="project-number">
+                    {project.number} / PROJECT
+                  </span>
+                  <div className="visual-symbol">
+                    {project.number === "01" ? (
+                      <Braces />
+                    ) : project.number === "02" ? (
+                      <Network />
+                    ) : (
+                      <Cpu />
+                    )}
+                  </div>
+                  <span className="visual-caption">{project.type}</span>
+                </div>
+                <div className="project-content">
+                  <div className="project-meta">
+                    <span>{project.type}</span>
+                    <span>{project.note}</span>
+                  </div>
+                  <h3>{project.name}</h3>
+                  <p>{project.description}</p>
+                  <div className="tag-list">
+                    {project.stack.slice(0, 4).map((item) => (
+                      <span className="tag" key={item}>
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="text-link">
+                    View project <ArrowUpRight size={15} />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
-        </section>
-      </main>
-    </div>
+          <div className="project-footnote">
+            A selection of personal builds, experiments, and workflow concepts.
+            Some work is private or internal.
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-experience" id="experience">
+        <div className="container section-grid">
+          <div className="section-heading sticky-heading">
+            <p className="eyebrow">04 / EXPERIENCE</p>
+            <h2>
+              Learning through <em>real work.</em>
+            </h2>
+            <p className="section-aside">
+              A practical foundation in computer manufacturing and technical
+              operations.
+            </p>
+            <div className="education-block">
+              <p className="eyebrow">EDUCATION</p>
+              {education.map((item) => (
+                <div className="education-item" key={item.program}>
+                  <span>{item.period}</span>
+                  <strong>{item.program}</strong>
+                  <small>{item.institution}</small>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="timeline">
+            {experience.map((item, index) => (
+              <article className="timeline-item" key={item.role}>
+                <span className="timeline-index">0{index + 1}</span>
+                <div>
+                  <span className="timeline-period">{item.period}</span>
+                  <h3>{item.role}</h3>
+                  <p className="timeline-org">{item.organization}</p>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-writing" id="articles">
+        <div className="container">
+          <div className="section-topline">
+            <div>
+              <p className="eyebrow">05 / NOTES & LEARNING</p>
+              <h2>
+                Writing along the way<span className="blue-period">.</span>
+              </h2>
+            </div>
+            <Link className="text-link" href="/articles">
+              All writing <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          {articles.map((article) => (
+            <Link
+              className="article-row article-row-link"
+              href={`/articles/${article.slug}`}
+              key={article.slug}
+            >
+              <span className="article-date">{article.date}</span>
+              <div>
+                <span className="article-category">{article.category}</span>
+                <h3>{article.title}</h3>
+                <p>{article.description}</p>
+              </div>
+              <span className="article-arrow">
+                <ArrowRight size={20} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="closing-section">
+        <div className="container closing-inner">
+          <p className="eyebrow">HAVE SOMETHING IN MIND?</p>
+          <h2>
+            Let’s build something
+            <br />
+            <em>that matters.</em>
+          </h2>
+          <a className="button button-white" href={`mailto:${profile.email}`}>
+            Say hello <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </section>
+    </main>
   );
 }
-
-const links = [
-  {
-    link: "https://github.com/fajarrhnn",
-    icon: <Github />,
-    title: "Github",
-  },
-  {
-    link: "https://linkedin.com/in/fajarrhn",
-    icon: <Linkedin />,
-    title: "Linkedin",
-  },
-];

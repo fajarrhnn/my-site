@@ -1,47 +1,45 @@
-import { ProjectsData } from "@/data/projects";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { Braces, Cpu, Network, ArrowUpRight } from "lucide-react";
+import { projects } from "@/data/portfolio";
 
-export default function Project() {
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "Selected software projects, technical experiments, and workflow concepts by Fajar Raihan.",
+};
+
+const symbols = [Braces, Network, Cpu, Braces];
+
+export default function ProjectsPage() {
   return (
-    <>
-      <section className="py-12 w-11/12 mx-auto">
-        <div className="flex justify-start items-center mb-8">
-          <h2 className="text-3xl font-bold tracking-tight">Projects</h2>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ProjectsData.map(({ title, desc, slug }) => (
-            <Card
-              key={title}
-              className="overflow-hidden rounded-none gap-0 py-0"
-            >
-              <CardHeader className="relative h-56">
-                <Image
-                  src="https://images.unsplash.com/photo-1642959894234-e0ef989c15a3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                  alt={`Project ${title}`}
-                  fill
-                  className="object-cover"
-                />
-              </CardHeader>
-              <CardContent className="p-6">
-                <Link href={`/projects/${slug}`} passHref>
-                  <CardTitle className="mb-2">{title}</CardTitle>
-                </Link>
-                <CardDescription className="text-muted-foreground line-clamp-3">
-                  {desc}
-                </CardDescription>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+    <main id="main-content" className="inner-page">
+      <section className="container inner-hero">
+        <p className="eyebrow">SELECTED WORK / 2024—PRESENT</p>
+        <h1>Projects &<br /><em>experiments.</em></h1>
+        <p>A collection of things I’ve built, explored, and learned from — from web applications to practical tools for technical workflows.</p>
       </section>
-    </>
+      <section className="container inner-project-list">
+        {projects.map((project, index) => {
+          const Symbol = symbols[index % symbols.length];
+          return (
+            <article className="project-detail-row" key={project.number}>
+              <div className={`project-visual project-visual-${project.number}`}>
+                <span className="project-number">{project.number} / PROJECT</span>
+                <div className="visual-symbol"><Symbol /></div>
+                <span className="visual-caption">{project.type}</span>
+              </div>
+              <div className="project-detail-copy">
+                <div className="project-meta"><span>{project.type}</span><span>{project.note}</span></div>
+                <h2>{project.name}</h2>
+                <p>{project.description}</p>
+                <p className="contribution"><strong>My focus:</strong> {project.contribution}</p>
+                <div className="tag-list">{project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}</div>
+                <Link className="text-link" href={`/projects/${project.slug}`}>View project details <ArrowUpRight size={14} /></Link>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+    </main>
   );
 }

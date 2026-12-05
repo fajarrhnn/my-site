@@ -1,37 +1,31 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/navbar";
-import Footer from "@/components/footer";
-
-const RobotoFont = Roboto({
-  weight: "400",
-  subsets: ["latin"],
-});
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fajarrhn.my.id"),
   title: {
-    default: "Fjrrhn",
-    template: "%s - Fjrrhn",
+    default: "Fajar Raihan — Developer Portfolio",
+    template: "%s — Fajar Raihan",
   },
-  description: "Personal website of Fjrrhn, a junior web developer.",
-  icons: {
-    icon: "/globe.svg",
-    shortcut: "/globe.svg",
+  description:
+    "Personal portfolio of Fajar Raihan, an aspiring software developer with foundations in hardware, networking, and manufacturing operations.",
+  openGraph: {
+    title: "Fajar Raihan — Developer Portfolio",
+    description: "Building useful software with a hands-on understanding of technology.",
+    type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${RobotoFont.className} antialiased`}>
-        <Header />
-        <main className="w-full mx-auto min-h-screen">{children}</main>
-        <Footer />
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
       </body>
     </html>
   );

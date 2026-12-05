@@ -4,7 +4,7 @@ type ProjectType = {
   title: string;
   slug: string;
   desc: string;
-  image: any;
+  image: string;
   date: string;
 };
 
